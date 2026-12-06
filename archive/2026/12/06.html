@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monitor – 2026-12-06</title>
+<style>
+  :root{--sidebar-bg:#2A1A2E;--sidebar-fg:#D3C6D6;--sidebar-section:#9A889E;--nav-active-bg:#EBC7D9;--nav-active-fg:#2A1A2E;--bg:#F7F5F6;--card:#FFFFFF;--border:#E6E1E4;--text:#1D1A1F;--text-muted:#6E6872;--accent:#9C3D6B;--ok:#2E8B57;--warn:#D9A21B;--err:#C8414B;--neutral:#9A98A0;--radius:12px;--shadow-hover:0 4px 14px rgba(42,26,46,.07)}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:16px}
+  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-underline-offset:2px}
+  a:hover{text-decoration-thickness:2px}
+  a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+  .layout{display:grid;grid-template-columns:264px minmax(0,1fr);min-height:100vh}
+  .sidebar{background:var(--sidebar-bg);color:var(--sidebar-fg);position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;padding:28px 18px 20px}
+  .brand{display:flex;align-items:center;gap:12px;padding:0 10px 22px;border-bottom:1px solid rgba(211,198,214,.14);color:#fff;text-decoration:none}
+  .brand-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--nav-active-bg);color:var(--nav-active-fg)}
+  .brand-name{font-size:1.45rem;font-weight:800;letter-spacing:-.02em}
+  .brand-name b{color:var(--nav-active-bg)}
+  .scope{display:flex;align-items:center;gap:14px;padding:18px 10px;border-bottom:1px solid rgba(211,198,214,.14);font-size:13px;line-height:1.35}
+  .scope-code{font-weight:700;font-size:1.05rem;color:#fff}
+  .scope small{display:block;color:var(--sidebar-section)}
+  .scope span{color:#fff}
+  .nav-section{margin:24px 10px 8px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:var(--sidebar-section)}
+  .sidebar nav ul{list-style:none;margin:0;padding:0}
+  .sidebar nav li{margin:2px 0}
+  .sidebar nav a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:999px;color:var(--sidebar-fg);text-decoration:none;font-size:14.5px}
+  .sidebar nav a:hover{background:rgba(235,199,217,.10);color:#fff}
+  .sidebar nav a[aria-current="page"]{background:var(--nav-active-bg);color:var(--nav-active-fg);font-weight:600}
+  .sidebar nav a:focus-visible{outline-color:var(--nav-active-bg)}
+  .ico{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+  .badge{margin-left:auto;min-width:24px;padding:1px 7px;border-radius:999px;background:rgba(211,198,214,.16);color:var(--sidebar-fg);font-size:11.5px;font-weight:600;text-align:center;font-variant-numeric:tabular-nums}
+  .sidebar-foot{margin-top:auto;padding:18px 10px 0;font-size:12px;color:var(--sidebar-section);display:flex;align-items:center;gap:8px}
+  .sidebar-foot .dot{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 48px;border-bottom:1px solid var(--border);background:var(--bg);font-size:13px;color:var(--text-muted)}
+  .crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0}
+  .crumbs li+li::before{content:"/";margin-right:10px;color:var(--neutral)}
+  .crumbs li:last-child{color:var(--text)}
+  .crumbs a{color:inherit;text-decoration:none}
+  .updated{display:flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums}
+  .updated .ico{width:14px;height:14px}
+  main{max-width:1180px;padding:40px 48px 64px}
+  .page-head{margin-bottom:28px}
+  .eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:12px;font-size:12px;color:var(--text-muted)}
+  .status-pill{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text)}
+  .status-pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--neutral)}
+  .status-pill.ok::before{background:var(--ok)}
+  .status-pill.warn::before{background:var(--warn)}
+  .pill-date{padding:2px 9px;border:1px solid var(--border);border-radius:6px;background:var(--card);font-variant-numeric:tabular-nums}
+  h1{font-size:2rem;line-height:1.2;font-weight:800;letter-spacing:-.02em;margin:0 0 8px}
+  .page-head .meta{color:var(--text-muted);font-size:14px;font-variant-numeric:tabular-nums}
+  nav.topnav{margin-top:14px}
+  nav.topnav a{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1px solid var(--border);border-radius:8px;background:var(--card);font-size:13.5px;font-weight:600;text-decoration:none}
+  nav.topnav a:hover{box-shadow:var(--shadow-hover)}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-bottom:16px}
+  .stat,.headline,main>section,section.info{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);transition:box-shadow .15s ease}
+  .stat:hover,.headline:hover,main>section:hover{box-shadow:var(--shadow-hover)}
+  .stat{padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+  .stat-label{font-size:12.5px;color:var(--text-muted)}
+  .stat-value{font-size:1.75rem;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  main>section{margin-top:20px;padding:24px 28px;overflow-x:auto}
+  main>section#fejlec{background:none;border:0;padding:0;margin-top:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;overflow:visible;box-shadow:none}
+  .headline{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:18px 20px;margin:0;font-size:14.5px}
+  .headline>span:first-child{font-size:15px}
+  .headline .label{font-size:11.5px;font-weight:600;letter-spacing:.1em;color:var(--text-muted)}
+  .headline>span:last-child{flex-basis:100%;font-weight:600;line-height:1.45;font-variant-numeric:tabular-nums}
+  h2{font-size:1.1rem;font-weight:700;margin:0 0 14px;letter-spacing:-.005em}
+  h2 .count,h3 .count,caption .count{color:var(--text-muted);font-weight:400}
+  h3{font-size:.95rem;font-weight:700;margin:22px 0 8px}
+  .empty{color:var(--text-muted);font-style:italic}
+  .synth{font-size:1.05rem;line-height:1.7;margin:0;max-width:75ch}
+  #kulcsszamok ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+  #kulcsszamok li{margin:0;padding:14px 16px;border:1px solid var(--border);border-radius:10px;background:var(--bg);font-size:14px;line-height:1.5;font-variant-numeric:tabular-nums}
+  table{border-collapse:collapse;width:100%;font-size:14px;margin-bottom:10px}
+  caption{text-align:left;font-weight:700;padding:16px 0 8px;font-size:.95rem}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+  th{font-weight:600;color:var(--text-muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;background:var(--bg)}
+  tr:last-child td{border-bottom:0}
+  tbody tr:hover td,table tr:hover td{background:rgba(247,245,246,.7)}
+  td.nowrap{white-space:nowrap;font-variant-numeric:tabular-nums}
+  table.checks{table-layout:fixed}
+  table.checks th:nth-child(1),table.checks td:nth-child(1){width:26%}
+  table.checks th:nth-child(2),table.checks td:nth-child(2){width:20%}
+  td.srclinks{font-size:12.5px;word-break:break-all}
+  td.srclinks a{line-height:1.6}
+  .st{display:inline-flex;align-items:center;padding:2px 10px;border-radius:999px;font-size:12.5px;font-weight:600;border:1px solid transparent}
+  .st-ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent);border-color:color-mix(in srgb,var(--ok) 25%,transparent)}
+  .st-warn{color:#8a6510;background:color-mix(in srgb,var(--warn) 14%,transparent);border-color:color-mix(in srgb,var(--warn) 35%,transparent)}
+  .st-err{color:var(--err);background:color-mix(in srgb,var(--err) 9%,transparent);border-color:color-mix(in srgb,var(--err) 25%,transparent)}
+  .st-neutral{color:#625f68;background:color-mix(in srgb,var(--neutral) 12%,transparent);border-color:color-mix(in srgb,var(--neutral) 28%,transparent)}
+  dl.legend{margin:20px 0 0;padding-top:16px;border-top:1px solid var(--border);font-size:13px;color:var(--text-muted)}
+  dl.legend dt{font-weight:600;text-transform:uppercase;letter-spacing:.1em;font-size:11.5px;margin-bottom:8px}
+  dl.legend dd{margin:0 0 6px;line-height:1.55}
+  dl.legend dd b{color:var(--text);font-weight:600}
+  section.info{margin-top:20px;padding:24px 28px}
+  section.info h2{font-size:1.1rem;margin:0 0 10px}
+  section.info p,section.info li{line-height:1.7;max-width:75ch}
+  section.info ul,section.info ol{padding-left:22px}
+  section.info li{margin-bottom:6px}
+  ul{margin:8px 0;padding-left:22px}
+  li{margin:3px 0}
+  footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--border);font:12px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--text-muted)}
+  @media (max-width:900px){
+    .layout{grid-template-columns:minmax(0,1fr)}
+    .sidebar{position:static;height:auto;padding:18px 16px}
+    .brand{padding:0 4px 14px}
+    .scope{display:none}
+    .nav-section{margin:14px 4px 6px}
+    .sidebar nav ul{display:flex;flex-wrap:wrap;gap:4px}
+    .sidebar nav a{padding:7px 12px;font-size:13.5px}
+    .sidebar-foot{display:none}
+    .topbar{padding:14px 16px;flex-wrap:wrap}
+    main{padding:24px 16px 48px}
+    h1{font-size:1.5rem}
+    .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .stat{padding:14px 16px}
+    .stat-value{font-size:1.5rem}
+    main>section,section.info{padding:18px 16px}
+  }</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+    <a class="brand" href="#"><span class="brand-mark"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span><span class="brand-name">monitor<b>.</b></span></a>
+    <div class="scope"><span class="scope-code">HU</span><div><span>Magyarország</span><small>Közéleti kutatás- és adatmonitor</small></div></div>
+    <nav aria-label="Fő menü"><div class="nav-section">Munkaterület</div><ul><li><a href="#" aria-current="page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>Napi jelentés</span></a></li><li><a href="info.html" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><span>Az oldalról</span></a></li></ul><div class="nav-section">Ezen az oldalon</div><ul><li><a href="#fejlec"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg><span>Áttekintés</span></a></li><li><a href="#24h"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg><span>Napi narratíva</span></a></li><li><a href="#kulcsszamok"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" x2="20" y1="9" y2="9"/><line x1="4" x2="20" y1="15" y2="15"/><line x1="10" x2="8" y1="3" y2="21"/><line x1="16" x2="14" y1="3" y2="21"/></svg><span>Kulcsszámok</span></a></li><li><a href="#tablak"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg><span>Kapuzott tételek</span><span class="badge">63</span></a></li><li><a href="#forrasok"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><span>Forrás-ellenőrzés</span><span class="badge">55</span></a></li></ul></nav>
+    <div class="sidebar-foot"><span class="dot"></span>Napi automatikus futás</div>
+  </aside>
+<div class="shell">
+<div class="topbar">
+    <nav class="crumbs" aria-label="Morzsamenü"><ol><li><a href="#">Napi jelentés</a></li><li>2026-12-06</li></ol></nav>
+    <div class="updated"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Utolsó frissítés: 2026. 12. 06. 15:55 (Budapest)</span></div>
+  </div>
+<main>
+  <header class="page-head">
+    <div class="eyebrow"><span class="status-pill ok">NAPI ELEMZÉS KÉSZ</span><span class="pill-date">2026-12-06</span></div>
+    <h1>📊 Magyar közéleti kutatás- és adatmonitor</h1>
+    <div class="meta">futás: 2026-12-06 · generálva: 2026. 12. 06. 15:55 (Budapest)</div>
+    <nav class="topnav"><a href="info.html" target="_blank" rel="noopener">ℹ️ Az oldalról – hogyan gyűjtünk és mit látunk →</a></nav>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><span class="stat-label">Friss tétel (24 óra)</span><span class="stat-value">63</span></div>
+    <div class="stat"><span class="stat-label">📈 Kutatások és hivatalos adatok</span><span class="stat-value">1</span></div>
+    <div class="stat"><span class="stat-label">📰 Sajtószemle</span><span class="stat-value">62</span></div>
+    <div class="stat"><span class="stat-label">Ellenőrzött forrás</span><span class="stat-value">55</span></div>
+  </div>
+
+  <section id="fejlec">
+    <div class="headline"><span>🕒</span><span class="label">UTOLSÓ ÚJ KUTATÁS:</span>
+      <span><a href="https://politikatudomany.tk.elte.hu/hirek/2026/12/uj-publikacio-decline-or-vitalisation-of-parliaments" target="_blank" rel="noopener">Új publikáció - Decline or vitalisation of parliaments? Understanding the launching of opposition bills in Central Europe</a> – 2026. 12. 03. 11:05</span></div>
+    <div class="headline"><span>📈</span><span class="label">LEGFRISSEBB HIVATALOS ADAT:</span>
+      <span><a href="http://www.ksh.hu//gyorstajekoztatok/kis/kis2610.html" target="_blank" rel="noopener">A kiskereskedelmi forgalom az előző év azonos időszakit 3,8, az előző havit 0,1%-kal haladta meg; Kiskereskedelem, 2026. október</a> – publikációs idő nem elérhető</span></div>
+  </section>
+
+  <section id="24h">
+    <h2>📰 Napi narratíva (utolsó 24 óra)</h2>
+    <p class="synth">A magyar közélet mai legfontosabb fejleményei közé tartozik egy brüsszeli jelentés, amely komoly figyelmeztetést fogalmaz meg Magyarországnak a több ezer milliárdos EU-pénzek felhasználása kapcsán, valamint egy elemzés, amely szerint Magyarországon befagyott a társadalmi mobilitás: hét generáció munkája szükséges ahhoz, hogy valaki kitörjön a szegénységből.
+
+A további hírek sora is vegyes képet fest: az OTP vezérigazgatója, Csányi Péter megvédte a bank oroszországi jelenlétét, elismerve, hogy a döntések „nem mindig normálisak”, miközben a fővárosi Tisza-frakció vezetőjét bírálják, amiért épp akkor kért milliókat szakértőkre, amikor kiderült, hogy 100 álláshelyet kell megszüntetni spórolás céljából. Emellett napvilágot látott egy fiatal, mindössze 23 éves vállalkozó sikertörténete is, a csádi misszió körüli politikai vita pedig tovább él Orbán Gáspár szerepének megítélése kapcsán.</p>
+  </section>
+
+  <section id="kulcsszamok"><h2>📊 Kulcsszámok ma</h2><ul><li>🟡 FIGYELENDO <strong>Forbes</strong>: <a href="https://www.forbes.hu/uzlet/benzolszennyezes-meszaros-lorinc-oroszlany/" target="_blank" rel="noopener">Benzolszennyezés: amíg Mészáros mérte a saját cégét, nem volt gond. Most 26 700-szorosára ugrott az érték</a></li><li>🟡 FIGYELENDO <strong>Telex</strong>: <a href="https://telex.hu/gazdasag/2026/12/06/matra-galyateto-tamogatas-vizsgalat-luxusszallo" target="_blank" rel="noopener">Visszafizettették velük az állam 3,9 milliárdját, rögtön lejjebb adták: luxusszálló helyett családbarát szálláshely lesz Galyatetőn</a></li></ul></section>
+
+  <section id="tablak">
+    <h2>📊 Adatjelentőség szerint, kapuzott</h2>
+    <table>
+  <caption>📈 Kutatások és hivatalos adatok <span class="count">(1)</span></caption>
+  <tr><th>Forrás</th><th>Cím</th><th>Jelentőség</th><th>Publikálva</th><th>Frissesség</th></tr>
+  <tr><td>TK ELTE Jogtudomány</td><td><a href="https://jog.tk.elte.hu/esemeny/2026/12/karacsonyi-muhelyvita-elszalasztott-alkotmanyos-pillanatok" target="_blank" rel="noopener">Karácsonyi műhelyvita - Elszalasztott alkotmányos pillanatok? - Helyreállítás, elszámoltatás és intézményi reformok dilemmái és buktatói a varázsvilágban</a></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 06. 15:44</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+</table>
+    <table>
+  <caption>📰 Sajtószemle <span class="count">(62)</span></caption>
+  <tr><th>Forrás</th><th>Cím</th><th>Jelentőség</th><th>Publikálva</th><th>Frissesség</th></tr>
+  <tr><td>Portfolio</td><td><a href="https://www.portfolio.hu/unios-forrasok/20261206/komoly-figyelmeztetes-egy-brusszeli-jelentes-magyarorszagnak-a-tobb-ezer-milliardos-eu-penzek-felhasznalasa-elott-881458" target="_blank" rel="noopener">Komoly figyelmeztetés egy brüsszeli jelentés Magyarországnak a több ezer milliárdos EU-pénzek felhasználása előtt</a></td><td class="nowrap">🟠 FONTOS</td><td class="nowrap">2026. 12. 06. 15:00</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>Telex <span class="empty">+5</span></td><td><a href="https://telex.hu/pr-cikk/2026/12/06/a-magyarok-harmadanak-stresszt-es-kimerultseget-hoz-a-karacsony-x" target="_blank" rel="noopener">A magyarok harmadának stresszt hoz a karácsony (x)</a> <span class="empty">+5 forrás: <a href="https://www.penzcentrum.hu/otthon/20261204/cserepkalyha-arak-2026-ban-mennyibe-kerul-a-cserepkalyha-epites-1209990" target="_blank" rel="noopener">penzcentrum</a>, <a href="https://www.portfolio.hu/bank/20261203/ekkora-osszeget-terveznek-kolteni-karacsonyi-ajandekra-a-magyarok-881086" target="_blank" rel="noopener">portfolio</a>, <a href="https://www.penzcentrum.hu/vasarlas/20261203/ebbe-roppannak-bele-sokan-a-karacsonyi-hajtasban-kevesen-merik-kimondani-az-igazsagot-a-magyarok-kozul-1210154" target="_blank" rel="noopener">penzcentrum</a>, <a href="https://www.penzcentrum.hu/vasarlas/20261127/halak-arai-2026-ban-ennyibe-kerul-a-ponty-harcsa-busa-a-magyar-boltokban-karacsony-elott-1209791" target="_blank" rel="noopener">penzcentrum</a>, <a href="https://www.agrarszektor.hu/elelmiszer/20261127/halarak-2026-ennyiert-vehetsz-most-pontyot-harcsat-a-magyar-boltokban-65931" target="_blank" rel="noopener">agrarszektor</a></span></td><td class="nowrap">🟠 FONTOS</td><td class="nowrap">2026. 12. 06. 10:55</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>Infostart <span class="empty">+1</span></td><td><a href="https://infostart.hu/belfold/2026/12/06/ma-magyarorszagon-het-generacio-munkajaba-telik-az-hogy-valaki-kitorjon-a-szegenysegbol-atfogo-megelhetesi-kutatas-jelent-meg" target="_blank" rel="noopener">Ma Magyarországon hét generáció munkájába telik az, hogy valaki kitörjön a szegénységből – Átfogó megélhetési kutatás jelent meg</a> <span class="empty">+1 forrás: <a href="https://www.penzcentrum.hu/gazdasag/20261206/befagyott-a-tarsadalmi-mobilitas-magyarorszagon-het-generacio-munkaja-kell-hogy-valaki-kitorjon-a-szegenysegbol-1210283" target="_blank" rel="noopener">penzcentrum</a></span></td><td class="nowrap">🟠 FONTOS</td><td class="nowrap">2026. 12. 06. 10:50</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>Magyar Hang</td><td><a href="https://hang.hu/belfold/nullarol-26700-szorosra-ugrott-a-benzol-erteke-meszaros-lorinc-cegenek-telephelyen-194401" target="_blank" rel="noopener">Nulláról az egészségügyi határérték 26700-szorosára ugrott a benzol értéke Mészáros Lőrinc cégének telephelyén</a></td><td class="nowrap">🟠 FONTOS</td><td class="nowrap">2026. 12. 05. 17:25</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>HVG</td><td><a href="https://hvg.hu/elet/20261206_magyar-peter-maraton-befuto-video" target="_blank" rel="noopener">Magyar Péter egy végkimerülésig tolt maratoni befutóhoz hasonlítja a rendszerváltást</a></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 06. 15:53</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>24.hu</td><td><a href="https://24.hu/sport/foci/2026/12/06/vegh-gabor-tavozik-nafta-lendava-szloven-focibajnoksag/" target="_blank" rel="noopener">Elapadt a Magyarországról érkező támogatás, távozik a szlovén klubtól Mészáros Lőrinc üzlettársa</a></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 06. 15:49</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>Pénzcentrum</td><td><a href="https://www.penzcentrum.hu/gazdasag/20261206/ingyen-utalvanyt-kapnak-az-idosek-az-egyik-fovarosi-keruletben-igy-vehetik-at-a-tamogatast-a-jogosultak-1210284" target="_blank" rel="noopener">Ingyen utalványt kapnak az idősek az egyik fővárosi kerületben: így vehetik át a támogatást a jogosultak</a></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 06. 15:34</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>Infostart</td><td><a href="https://infostart.hu/belfold/2026/12/06/megkerulo-hadmuveletrol-szamolt-be-gajdos-laszlo-miniszter" target="_blank" rel="noopener">Megkerülő hadműveletről számolt be Gajdos László miniszter</a></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 06. 15:16</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>HVG</td><td><a href="https://hvg.hu/gazdasag/20261206_otp-csanyi-peter-oroszorszag" target="_blank" rel="noopener">Csányi Péter egy szingapúri lapnak ecsetelte, miért lenne rossz ötlet kivonni az OTP-t Oroszországból</a></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 06. 15:13</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>HVG</td><td><a href="https://hvg.hu/itthon/20261206_magyar-rendszamu-autoval-raboltak-ki-gazoltak-el-nyugdijast-ausztriaban" target="_blank" rel="noopener">Magyar rendszámú autóval raboltak ki, majd gázoltak el egy nyugdíjast Ausztriában</a></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 06. 15:06</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>Economx <span class="empty">+1</span></td><td><a href="https://www.economx.hu/gazdasag/megvedte-csanyi-peter-otp-vezer-oroszorszagi-jelenlet-elismerte-donteseik-nem-mindig-normalisak/" target="_blank" rel="noopener">Megvédte az OTP vezére az oroszországi jelenlétet, bár elismerte, döntéseik nem mindig normálisak</a> <span class="empty">+1 forrás: <a href="https://telex.hu/gazdasag/2026/12/06/csanyi-peter-interju-szingapur-straits-times-orosz-piac-luminor" target="_blank" rel="noopener">telex</a></span></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 06. 15:03</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>Portfolio</td><td><a href="https://www.portfolio.hu/bank/20261206/megszolalt-az-otp-vezerigazgatoja-nagy-hibat-kovettek-el-az-oroszorszagbol-kivonulo-bankok-881714" target="_blank" rel="noopener">Megszólalt az OTP vezérigazgatója: nagy hibát követtek el az Oroszországból kivonuló bankok</a></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 06. 14:55</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>Economx</td><td><a href="https://www.economx.hu/gazdasag/mi-informtikus-tuntetes-ujabb-teruleten-sokalltak-be-szakemberek-megallithatatlan-cegek-atallasa/" target="_blank" rel="noopener">Újabb területen sokalltak be a szakemberek, pedig megállíthatatlan a cégek átállása</a></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 06. 14:26</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>HVG</td><td><a href="https://hvg.hu/gazdasag/20261206_magyar-peter-es-a-new-deal-mihez-adod-a-penzed-ha-beszallsz" target="_blank" rel="noopener">Magyar Péter és a New Deal: mihez adod a pénzed, ha beszállsz?</a></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 06. 14:23</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>HVG <span class="empty">+1</span></td><td><a href="https://hvg.hu/itthon/20261206_fidesz-reakcio-csadi-misszio-orban-gaspar-csak-egy-parancsokat-teljesito-fiatal-katonatiszt-volt" target="_blank" rel="noopener">Fidesz a csádi misszióról: Orbán Gáspár csak egy parancsokat teljesítő fiatal katonatiszt volt</a> <span class="empty">+1 forrás: <a href="https://telex.hu/belfold/2026/12/06/fidesz-reakcio-csad-magyar-peter-videoja" target="_blank" rel="noopener">telex</a></span></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 06. 14:22</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>Telex</td><td><a href="https://telex.hu/belfold/2026/12/06/heves-csod-felkesz-strand-beruhazas" target="_blank" rel="noopener">„Dél-Hevesbe csak hozni lehet a pénzt, elvinni nem nagyon”</a></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 06. 14:21</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>444</td><td><a href="https://444.hu/2026/12/06/a-fovarosi-tisza-frakciovezetoje-epp-akkor-kert-milliokat-szakertokre-amikor-kiderult-hogy-100-allashelyet-kell-megszuntetni-sporolasi-cellal?utm_source=rss_feed&amp;utm_medium=rss&amp;utm_campaign=rss_syndication" target="_blank" rel="noopener">A fővárosi Tisza frakcióvezetője épp akkor kért milliókat szakértőkre, amikor kiderült, hogy 100 álláshelyet kell megszüntetni spórolási céllal</a></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 06. 13:52</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>Telex</td><td><a href="https://telex.hu/zacc/2026/12/06/honvedseg-rendorseg-mentok-keruletek-megjott-a-mikulas" target="_blank" rel="noopener">Jutalomvagdalt, virgács-közbeszerzés, nyomkövetős puttony: a dili és a szeretet mozgatta az állami szervek Mikulásait</a></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 06. 13:37</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>Pénzcentrum</td><td><a href="https://www.penzcentrum.hu/utazas/20261206/itt-a-karacsonyi-fenyvillamos-menetrend-2026-ban-ezeken-a-vonalakon-kozlekedik-az-adventi-fenyflotta-budapesten-1210211" target="_blank" rel="noopener">Itt a karácsonyi fényvillamos menetrend 2026-ban: ezeken a vonalakon közlekedik az adventi fényflotta Budapesten</a></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 06. 13:33</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>Portfolio</td><td><a href="https://www.portfolio.hu/uzlet/20261206/nagy-valtozasok-jonnek-a-vonatok-menetidejeben-881704" target="_blank" rel="noopener">Nagy változások jönnek a vonatok menetidejében</a></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 06. 13:32</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>Magyar Hang</td><td><a href="https://hang.hu/magyar-hang-plusz/az-noket-megilleto-hely-194178" target="_blank" rel="noopener">A nőket megillető hely</a></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 06. 13:30</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>Infostart</td><td><a href="https://infostart.hu/belfold/2026/12/06/magyar-peter-ideges-a-ruszin-ugy-miatt-a-fidesz-szerint" target="_blank" rel="noopener">Magyar Péter ideges a Ruszin-ügy miatt a Fidesz szerint</a></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 06. 13:23</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>Telex</td><td><a href="https://telex.hu/g7/kozelet/2026/12/06/kozbeszerzes-bn-korhaz-egeszsegugy-hegedus-zsolt" target="_blank" rel="noopener">Az egészségügyben folytatódik a kormányzati hadjárat a NER gazdasági hátországa ellen</a></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 06. 13:08</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>Pénzcentrum</td><td><a href="https://www.penzcentrum.hu/vallalkozas/20261206/mar-23-evesen-sajat-vallalkozast-vezet-a-fiatal-lany-kulonleges-otletbol-csinalt-sikeres-uzletet-1210278" target="_blank" rel="noopener">Már 23 évesen saját vállalkozást vezet a fiatal lány: különleges ötletből csinált sikeres üzletet</a></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 06. 13:06</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>Magyar Hang</td><td><a href="https://hang.hu/belfold/magyar-peter-orban-gaspar-melyik-afrikai-vezetovel-tartotta-a-kapcsolatot-194441" target="_blank" rel="noopener">Magyar Péter: Orbán Gáspár melyik afrikai vezetővel tartotta a kapcsolatot?</a></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 06. 13:03</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>Infostart <span class="empty">+2</span></td><td><a href="https://infostart.hu/belfold/2026/12/06/magyar-peter-kerdeseket-tett-fel-orban-viktornak" target="_blank" rel="noopener">Magyar Péter kérdéseket tett fel Orbán Viktornak</a> <span class="empty">+2 forrás: <a href="https://infostart.hu/belfold/2026/11/28/magyar-peter-bejelentest-tett-a-jotekonysagrol-politikai-felhangja-is-van" target="_blank" rel="noopener">infostart</a>, <a href="https://hvg.hu/itthon/20261206_magyar-peter-4-1-kerdest-orban-viktornak-a-fia-afrikai-kalandjairol" target="_blank" rel="noopener">hvg</a></span></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 06. 12:44</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>Agrárszektor</td><td><a href="https://www.agrarszektor.hu/fold/20261206/mar-nem-eleg-a-szabalyok-szigoritasa-sulyosabb-lepes-johet-itthon-66129" target="_blank" rel="noopener">Már nem elég a szabályok szigorítása: súlyosabb lépés jöhet itthon</a></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 06. 12:33</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>Economx</td><td><a href="https://www.economx.hu/magyar-gazdasag/muszaki-vizsga-brusszel-meghatralt-fellelegezhetnek-magyar-oreg-autosok-vizsgaallomasok/" target="_blank" rel="noopener">Tíz évnél idősebb autója van? Fontos döntés született a műszaki vizsgákról</a></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 06. 12:32</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>Pénzcentrum</td><td><a href="https://www.penzcentrum.hu/tech/20261206/fontos-figyelmeztetest-kuldott-az-otp-bank-tobb-orara-leallnak-a-szolgaltatasok-erre-kell-keszulni-az-ugyfeleknek-1210280" target="_blank" rel="noopener">Fontos figyelmeztetést küldött az OTP Bank: több órára leállnak a szolgáltatások, erre kell készülni az ügyfeleknek</a></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 06. 12:06</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>Pénzcentrum</td><td><a href="https://www.penzcentrum.hu/utazas/20261206/gigafejlesztest-jelentett-be-vitezy-david-jonnek-az-ujdonsagok-a-tomegkozlekedesben-es-ujraindul-a-diakvaros-is-1210276" target="_blank" rel="noopener">Gigafejlesztést jelentett be Vitézy Dávid: jönnek az újdonságok a tömegközlekedésben és újraindul a Diákváros is</a></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 06. 11:32</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>Portfolio</td><td><a href="https://www.portfolio.hu/krtk/20261206/mikorra-lehet-euronk-sok-mulik-azon-milyen-gyorsan-csokkentheto-a-deficit-es-az-allamadossag-880460" target="_blank" rel="noopener">Mikorra lehet eurónk? Sok múlik azon, milyen gyorsan csökkenthető a deficit és az államadósság</a></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 06. 11:30</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>Telex</td><td><a href="https://telex.hu/belfold/2026/12/06/magyar-peter-orban-gaspar-csadi-misszio-teveborjak" target="_blank" rel="noopener">Magyar Péter Csádról kérdezte fel Orbánt és teveborjakat emlegetett</a></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 06. 11:17</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>Telex</td><td><a href="https://telex.hu/pr-cikk/2026/12/06/tobb-mint-840-coop-uzlet-megujulo-energiaforrassal-mukodik-x" target="_blank" rel="noopener">Több mint 840 Coop üzlet megújuló energiaforrással működik (x)</a></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 06. 10:55</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>Forbes</td><td><a href="https://www.forbes.hu/uzlet/benzolszennyezes-meszaros-lorinc-oroszlany/" target="_blank" rel="noopener">Benzolszennyezés: amíg Mészáros mérte a saját cégét, nem volt gond. Most 26 700-szorosára ugrott az érték</a></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 06. 10:37</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>Portfolio</td><td><a href="https://www.portfolio.hu/gazdasag/20261206/erik-a-tisza-kormany-elso-igazi-meglepetese-881212" target="_blank" rel="noopener">Érik a Tisza-kormány első igazi meglepetése</a></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 06. 10:30</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>HVG</td><td><a href="https://hvg.hu/itthon/20261206_vagyonosodasi-vizsgalat-fidesz-alkotmanybirosag" target="_blank" rel="noopener">Az Alkotmánybíróságon gáncsolná el a Fidesz a politikusok vagyonosodásának kivizsgálását</a></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 06. 10:13</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>Telex</td><td><a href="https://telex.hu/gazdasag/2026/12/06/matra-galyateto-tamogatas-vizsgalat-luxusszallo" target="_blank" rel="noopener">Visszafizettették velük az állam 3,9 milliárdját, rögtön lejjebb adták: luxusszálló helyett családbarát szálláshely lesz Galyatetőn</a></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 06. 9:54</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>HVG <span class="empty">+2</span></td><td><a href="https://hvg.hu/itthon/20261206_mezokovesdi-tragedia-szidalmazott-vasutasok-szakszervezete-vsz-mav-nyilt-level-kiallas" target="_blank" rel="noopener">Szidalmazzák, gyilkosnak nevezik a vasutasokat a mezőkövesdi tragédia óta, a szakszervezet kiállást követel a MÁV-tól</a> <span class="empty">+2 forrás: <a href="https://www.penzcentrum.hu/utazas/20261206/gyilkosoknak-nevezik-a-vasutasokat-a-mezokovesdi-tragedia-ota-megszolalt-a-szakszervezet-azonnali-lepest-kovetelnek-1210277" target="_blank" rel="noopener">penzcentrum</a>, <a href="https://telex.hu/belfold/2026/12/06/mezokovesd-vonatbaleset-vasutasok-szakszervezete-kozhangulat-mav" target="_blank" rel="noopener">telex</a></span></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 06. 9:38</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>Infostart</td><td><a href="https://infostart.hu/gazdasag/2026/12/06/karteritest-fizetett-a-google-a-magyarorszagon-is-nepszeru-szolgaltatonak" target="_blank" rel="noopener">Kártérítést fizetett a Google a Magyarországon is népszerű szolgáltatónak</a></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 06. 9:33</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>Agrárszektor</td><td><a href="https://www.agrarszektor.hu/fenntarthatosag/20261206/rengeteg-viz-folyik-el-a-semmibe-igy-allitanak-meg-a-kiszaradast-itthon-66081" target="_blank" rel="noopener">Rengeteg víz folyik el a semmibe: így állítanák meg a kiszáradást itthon</a></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 06. 9:31</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>Telex</td><td><a href="https://telex.hu/belfold/2026/12/06/kannabisz-termekek-ensz-szervezet-kotelezettsegszeges" target="_blank" rel="noopener">Megkövette Magyarország az ENSZ drogügyi bizottságát, amiért korábban kiszavazott az EU-tagállamok közül</a></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 06. 8:58</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>Telex</td><td><a href="https://telex.hu/transtelex/2026/12/06/tompa-andrea-kivalo-testek-interju" target="_blank" rel="noopener">Tompa Andrea: A hatalom tárgyként akar látni, az én narrátorom megértésre törekszik</a></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 06. 7:58</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>Telex</td><td><a href="https://telex.hu/techtud/2026/12/06/erdei-giliszta-magyar-biologiai-tarsasag-ev-talajlakoja-2027" target="_blank" rel="noopener">Nyálkás, kúszik-mászik, egy féreg, de szavazást nyert</a></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 06. 7:18</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>Telex</td><td><a href="https://telex.hu/gazdasag/2026/12/06/tarjanyi-krisztina-energiaugyi-allamtitkar-energia-gaz-olaj-paks" target="_blank" rel="noopener">Elődje fél évig sem bírta, őt két hónapig keresték: nehéz örökséget kap az új energiaügyi államtitkár</a></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 06. 7:02</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>HVG</td><td><a href="https://hvg.hu/gazdasag/20261206_es-akkor-korrupcio-gdp-arres-elios-buffett-nike-energia" target="_blank" rel="noopener">És akkor az ügyészség rávilágít a legsötétebb korrupciós ügyre</a></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 06. 7:00</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>Magyar Hang</td><td><a href="https://hang.hu/magyar-hang-plusz/miert-nem-kerultek-bortonbe-eddig-korrupcios-ugyekert-miniszteek-es-allamtitkaok-194434" target="_blank" rel="noopener">Miért nem kerültek börtönbe eddig korrupciós ügyekért miniszterek és államtitkárok?</a></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 06. 6:00</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>Agrárszektor</td><td><a href="https://www.agrarszektor.hu/noveny/20261206/nagy-remenyekkel-indult-ez-a-noveny-a-magyar-foldeken-de-elapadt-a-lelkesedes-66123" target="_blank" rel="noopener">Nagy reményekkel indult ez a növény a magyar földeken, de elapadt a lelkesedés</a></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 06. 5:57</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>Pénzcentrum</td><td><a href="https://www.penzcentrum.hu/vasarlas/20261206/igy-foszthatjak-ki-barki-bankszamlajat-karacsony-elott-mar-a-mesterseges-intelligencia-is-segiti-a-csalokat-1210016" target="_blank" rel="noopener">Így foszthatják ki bárki bankszámláját karácsony előtt: már a mesterséges intelligencia is segíti a csalókat</a></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 06. 5:28</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>Telex</td><td><a href="https://telex.hu/g7/vallalat/2026/12/06/predator-arazas-magyar-epitesgazdasag-kiszoritas-kisebb-cegek" target="_blank" rel="noopener">Felfaló árazás fenyeget sok vállalkozást a magyar építőiparban</a></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 06. 4:50</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>HVG</td><td><a href="https://hvg.hu/itthon/20261205_ruszin-szendi-romulusz-csadi-misszio-karmelita-szalay-bobrovniczky" target="_blank" rel="noopener">Ruszin-Szendi Romulusz: Kikerült a vezérkar kezéből a csádi misszió tervezése, és átkerült a Karmelitába</a></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 05. 22:44</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>Telex</td><td><a href="https://telex.hu/belfold/2026/12/05/ruszin-szendi-romulusz-szalay-bobrovniczky-kristof-honvedseg-afrika-csad-misszio" target="_blank" rel="noopener">Ruszin-Szendi Szalay-Bobrovniczkynak: Ha értenél a tervezéshez, a végrehajtáshoz, nem posztolnál hülyeségeket</a></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 05. 21:43</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>Telex</td><td><a href="https://telex.hu/techtud/2026/12/05/matyasfold-bokenyfoldi-ut-vedett-novenyek-allatok-beruhazas-xvi-keruleti-onkormanyzat-polgarmester" target="_blank" rel="noopener">Mátyásföldi civilek tiltakoznak egy nagy beruházás ellen, a tulajdonos földjén védett élőlények ezrei élnek</a></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 05. 21:30</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>HVG</td><td><a href="https://hvg.hu/elet/20261205_magyarorszag-elhatarolodott-a-fidesz-kormany-gyogyaszati-kannabiszt-ellenzo-2020-as-ensz-szavazatatol" target="_blank" rel="noopener">Magyarország elhatárolódott a Fidesz-kormány gyógyászati kannabiszt ellenző 2020-as ENSZ szavazatától</a></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 05. 21:11</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>444</td><td><a href="https://444.hu/2026/12/05/ruszin-szendi-hulyesegnek-nevezte-szalay-bobrovniczy-csados-megjegyzeset?utm_source=rss_feed&amp;utm_medium=rss&amp;utm_campaign=rss_syndication" target="_blank" rel="noopener">Ruszin-Szendi hülyeségnek nevezte Szalay-Bobrovniczy csádos megjegyzését</a></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 05. 20:26</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>Agrárszektor</td><td><a href="https://www.agrarszektor.hu/elelmiszer/20261205/rekordmennyisegu-minta-kozul-valasztottak-ki-ez-a-termek-lett-az-ev-kivalo-magyar-meze-66147" target="_blank" rel="noopener">Rekordmennyiségű minta közül választották ki: ez a termék lett az év kiváló magyar méze</a></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 05. 20:17</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>Magyar Hang</td><td><a href="https://hang.hu/hangosito/tartanak-meg-a-fideszben-orban-viktortol-hangositunk-194432" target="_blank" rel="noopener">Tartanak még a Fideszben Orbán Viktortól? – Hangosítunk</a></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 05. 19:00</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>HVG <span class="empty">+7</span></td><td><a href="https://hvg.hu/itthon/20261205_torok-gabor-nem-kert-magyar-peter-fagyijabol" target="_blank" rel="noopener">Török Gábor nem kért Magyar Péter fagyijából</a> <span class="empty">+7 forrás: <a href="https://infostart.hu/belfold/2026/12/06/leosztalyozta-magyar-peter-tervet-torok-gabor" target="_blank" rel="noopener">infostart</a>, <a href="https://www.agrarszektor.hu/agrarpenzek/20261203/itt-az-eu-terve-kevesebb-tamogatast-kaphatnak-a-magyar-gazdak-66099" target="_blank" rel="noopener">agrarszektor</a>, <a href="https://www.penzcentrum.hu/egeszseg/20261130/tomeges-jarvany-tort-ki-egy-magyar-ovodaban-65-gyermek-betegedett-meg-szigoru-intezkedeseket-vezettek-be-1209954" target="_blank" rel="noopener">penzcentrum</a>, <a href="https://telex.hu/gazdasag/2026/11/27/agrar-es-elelmiszergazdalkodasert-felelos-miniszterium-bona-szabolcs-afa-ukran-kukorica-atalakitas-mezogazdasag-jovoje-karterites" target="_blank" rel="noopener">telex</a>, <a href="https://hvg.hu/gazdasag/20261127_julija-navalnaja-magyar-peter-szankcio-manturov" target="_blank" rel="noopener">hvg</a>, <a href="https://hvg.hu/itthon/20261122_toroczkai-laszlo-kozmedia-uj-vezerigazgato-kert-attila-teveostrom-2006" target="_blank" rel="noopener">hvg</a>, <a href="https://telex.hu/belfold/2026/11/22/toroczkai-szerint-a-kert-attila-altal-iranyitott-szerkesztoseg-miatt-tort-ki-a-teveostrom" target="_blank" rel="noopener">telex</a></span></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 05. 18:58</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>Magyar Hang</td><td><a href="https://hang.hu/magyar-hang-plusz/amikor-a-nep-alkotmanyt-ir-de-a-politika-nem-fogadja-el-193944" target="_blank" rel="noopener">Amikor a nép alkotmányt ír, de a politika nem fogadja el</a></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 05. 18:24</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>Agrárszektor</td><td><a href="https://www.agrarszektor.hu/fenntarthatosag/20261205/nagyszabasu-akcio-indult-a-hazai-vizeknel-ideiglenes-gatakkal-harcolnak-az-aszaly-ellen-66145" target="_blank" rel="noopener">Nagyszabású akció indult a hazai vizeknél: ideiglenes gátakkal harcolnak az aszály ellen</a></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 05. 18:03</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>444</td><td><a href="https://444.hu/2026/12/05/dnyiproba-viszik-a-magyar-kormany-altal-ukrajnaba-kuldott-ot-buszt?utm_source=rss_feed&amp;utm_medium=rss&amp;utm_campaign=rss_syndication" target="_blank" rel="noopener">Dnyipróba viszik a magyar kormány által Ukrajnába küldött öt buszt</a></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 05. 18:01</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>Magyar Hang</td><td><a href="https://hang.hu/belfold/magyar-peter-nem-zarta-ki-hogy-2029-nel-korabban-legyenek-az-onkormanyzati-valasztasok-194433" target="_blank" rel="noopener">Magyar Péter nem zárja ki, hogy 2029-nél korábban lehetnek az önkormányzati választások</a></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 05. 17:00</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+<tr><td>HVG</td><td><a href="https://hvg.hu/itthon/20261205_orban-kaszinominisztere-magyar-peter-is-beszallt-a-csad-vitaba" target="_blank" rel="noopener">„Orbán kaszinóminisztere” – Magyar Péter is beszállt a Csád-vitába</a></td><td class="nowrap">🟡 FIGYELENDO</td><td class="nowrap">2026. 12. 05. 16:54</td><td class="nowrap">🟢 ÚJ (24h)</td></tr>
+</table>
+  </section>
+
+  <section id="forrasok">
+    <h2>Forrás-ellenőrzés</h2>
+    <h3>📈 Kutatások és hivatalos adatok – Hazai <span class="count">(33)</span></h3>
+    <table class="checks">
+      <tr><th>Forrás</th><th>Státusz</th><th>Új tétel</th><th>Gyűjtött link</th></tr>
+      <tr><td>Egyensúly Intézet</td><td class="nowrap"><span class="st st-neutral">☑️ nincs új</span></td><td></td><td class="srclinks"><a href="https://egyensulyintezet.hu/feed/" target="_blank" rel="noopener" title="https://egyensulyintezet.hu/feed/">Forrás</a></td></tr>
+<tr><td>Habitat for Humanity</td><td class="nowrap"><span class="st st-neutral">☑️ nincs új</span></td><td></td><td class="srclinks"><a href="https://habitat.hu/feed/" target="_blank" rel="noopener" title="https://habitat.hu/feed/">Forrás</a></td></tr>
+<tr><td>Iránytű Intézet</td><td class="nowrap"><span class="st st-neutral">☑️ nincs új</span></td><td></td><td class="srclinks"><a href="https://iranytuintezet.hu/feed/" target="_blank" rel="noopener" title="https://iranytuintezet.hu/feed/">Forrás</a></td></tr>
+<tr><td>KRTK Világgazdasági Intézet</td><td class="nowrap"><span class="st st-neutral">☑️ nincs új</span></td><td></td><td class="srclinks"><a href="https://vgi.krtk.hu/feed/" target="_blank" rel="noopener" title="https://vgi.krtk.hu/feed/">Forrás</a></td></tr>
+<tr><td>KSH</td><td class="nowrap"><span class="st st-neutral">☑️ nincs új</span></td><td></td><td class="srclinks"><a href="https://www.ksh.hu/rss/gyorstajekoztatok" target="_blank" rel="noopener" title="https://www.ksh.hu/rss/gyorstajekoztatok">Forrás 1</a><br><a href="https://www.ksh.hu/rss/hirek" target="_blank" rel="noopener" title="https://www.ksh.hu/rss/hirek">Forrás 2</a></td></tr>
+<tr><td>Medián</td><td class="nowrap"><span class="st st-neutral">☑️ nincs új</span></td><td></td><td class="srclinks"><a href="https://median.hu/feed/" target="_blank" rel="noopener" title="https://median.hu/feed/">Forrás</a></td></tr>
+<tr><td>Mérték</td><td class="nowrap"><span class="st st-neutral">☑️ nincs új</span></td><td></td><td class="srclinks"><a href="https://mertek.eu/feed/" target="_blank" rel="noopener" title="https://mertek.eu/feed/">Forrás</a></td></tr>
+<tr><td>Minerva</td><td class="nowrap"><span class="st st-neutral">☑️ nincs új</span></td><td></td><td class="srclinks"><a href="https://minervaintezet.hu/" target="_blank" rel="noopener" title="https://minervaintezet.hu/">Forrás</a></td></tr>
+<tr><td>MNB</td><td class="nowrap"><span class="st st-neutral">☑️ nincs új</span></td><td></td><td class="srclinks"><a href="https://www.mnb.hu/rss/15" target="_blank" rel="noopener" title="https://www.mnb.hu/rss/15">Forrás 1</a><br><a href="https://www.mnb.hu/rss/7" target="_blank" rel="noopener" title="https://www.mnb.hu/rss/7">Forrás 2</a></td></tr>
+<tr><td>MNB Statisztika (publikációs naptár)</td><td class="nowrap"><span class="st st-neutral">☑️ nincs új</span></td><td></td><td class="srclinks"><a href="https://statisztika.mnb.hu/pubnap" target="_blank" rel="noopener" title="https://statisztika.mnb.hu/pubnap">Forrás</a></td></tr>
+<tr><td>Nézőpont Intézet</td><td class="nowrap"><span class="st st-warn">⚠️ részleges</span></td><td></td><td class="srclinks"><a href="https://nezopont.hu/hu/tevekenysegeink/osszes-kozlemeny" target="_blank" rel="noopener" title="https://nezopont.hu/hu/tevekenysegeink/osszes-kozlemeny">Forrás</a></td></tr>
+<tr><td>Policy Solutions</td><td class="nowrap"><span class="st st-neutral">☑️ nincs új</span></td><td></td><td class="srclinks"><a href="https://napihir.duckdns.org/cache/policysol.html" target="_blank" rel="noopener" title="https://napihir.duckdns.org/cache/policysol.html">Forrás</a></td></tr>
+<tr><td>Political Capital</td><td class="nowrap"><span class="st st-neutral">☑️ nincs új</span></td><td></td><td class="srclinks"><a href="https://politicalcapital.hu/hirek.php" target="_blank" rel="noopener" title="https://politicalcapital.hu/hirek.php">Forrás</a></td></tr>
+<tr><td>Publicus</td><td class="nowrap"><span class="st st-neutral">☑️ nincs új</span></td><td></td><td class="srclinks"><a href="https://publicus.hu/blog/category/blog/" target="_blank" rel="noopener" title="https://publicus.hu/blog/category/blog/">Forrás</a></td></tr>
+<tr><td>Real-PR 93</td><td class="nowrap"><span class="st st-neutral">☑️ nincs új</span></td><td></td><td class="srclinks"><a href="https://realpr93.hu/feed/" target="_blank" rel="noopener" title="https://realpr93.hu/feed/">Forrás</a></td></tr>
+<tr><td>Republikon</td><td class="nowrap"><span class="st st-neutral">☑️ nincs új</span></td><td></td><td class="srclinks"><a href="https://republikon.hu/elemzesek,-kutatasok.aspx" target="_blank" rel="noopener" title="https://republikon.hu/elemzesek,-kutatasok.aspx">Forrás</a></td></tr>
+<tr><td>Századvég</td><td class="nowrap"><span class="st st-neutral">☑️ nincs új</span></td><td></td><td class="srclinks"><a href="https://szazadveg.hu/cikkek/feed/" target="_blank" rel="noopener" title="https://szazadveg.hu/cikkek/feed/">Forrás</a></td></tr>
+<tr><td>Tárki</td><td class="nowrap"><span class="st st-neutral">☑️ nincs új</span></td><td></td><td class="srclinks"><a href="https://tarki.hu/rss.xml" target="_blank" rel="noopener" title="https://tarki.hu/rss.xml">Forrás</a></td></tr>
+<tr><td>TK ELTE Családtudomány</td><td class="nowrap"><span class="st st-neutral">☑️ nincs új</span></td><td></td><td class="srclinks"><a href="https://csaladtudomany.tk.hu/rss" target="_blank" rel="noopener" title="https://csaladtudomany.tk.hu/rss">Forrás</a></td></tr>
+<tr><td>TK ELTE ESS</td><td class="nowrap"><span class="st st-neutral">☑️ nincs új</span></td><td></td><td class="srclinks"><a href="https://ess.tk.elte.hu/rss" target="_blank" rel="noopener" title="https://ess.tk.elte.hu/rss">Forrás</a></td></tr>
+<tr><td>TK ELTE Gyerekesély</td><td class="nowrap"><span class="st st-neutral">☑️ nincs új</span></td><td></td><td class="srclinks"><a href="https://gyerekesely.tk.elte.hu/rss" target="_blank" rel="noopener" title="https://gyerekesely.tk.elte.hu/rss">Forrás</a></td></tr>
+<tr><td>TK ELTE Jogtudomány</td><td class="nowrap"><span class="st st-ok">✅ új – releváns</span></td><td><a href="https://jog.tk.elte.hu/esemeny/2026/12/karacsonyi-muhelyvita-elszalasztott-alkotmanyos-pillanatok" target="_blank" rel="noopener">Karácsonyi műhelyvita - Elszalasztott alkotmányos pillanatok? - Helyreállítás, elszámoltatás és intézményi reformok dilemmái és buktatói a varázsvilágban</a></td><td class="srclinks"><a href="https://jog.tk.elte.hu/rss" target="_blank" rel="noopener" title="https://jog.tk.elte.hu/rss">Forrás</a></td></tr>
+<tr><td>TK ELTE KDK</td><td class="nowrap"><span class="st st-neutral">☑️ nincs új</span></td><td></td><td class="srclinks"><a href="https://kdk.tk.elte.hu/rss" target="_blank" rel="noopener" title="https://kdk.tk.elte.hu/rss">Forrás</a></td></tr>
+<tr><td>TK ELTE Kisebbségkutató</td><td class="nowrap"><span class="st st-neutral">☑️ nincs új</span></td><td></td><td class="srclinks"><a href="https://kisebbsegkutato.tk.elte.hu/rss" target="_blank" rel="noopener" title="https://kisebbsegkutato.tk.elte.hu/rss">Forrás</a></td></tr>
+<tr><td>TK ELTE Klímacentrum</td><td class="nowrap"><span class="st st-neutral">☑️ nincs új</span></td><td></td><td class="srclinks"><a href="https://klimacentrum.tk.elte.hu/rss" target="_blank" rel="noopener" title="https://klimacentrum.tk.elte.hu/rss">Forrás</a></td></tr>
+<tr><td>TK ELTE MILAB</td><td class="nowrap"><span class="st st-neutral">☑️ nincs új</span></td><td></td><td class="srclinks"><a href="https://milab.tk.elte.hu/rss" target="_blank" rel="noopener" title="https://milab.tk.elte.hu/rss">Forrás</a></td></tr>
+<tr><td>TK ELTE MOKK</td><td class="nowrap"><span class="st st-neutral">☑️ nincs új</span></td><td></td><td class="srclinks"><a href="https://mokk.tk.elte.hu/rss" target="_blank" rel="noopener" title="https://mokk.tk.elte.hu/rss">Forrás</a></td></tr>
+<tr><td>TK ELTE Politikatudomány</td><td class="nowrap"><span class="st st-neutral">☑️ nincs új</span></td><td></td><td class="srclinks"><a href="https://politikatudomany.tk.elte.hu/rss" target="_blank" rel="noopener" title="https://politikatudomany.tk.elte.hu/rss">Forrás</a></td></tr>
+<tr><td>TK ELTE RECENS</td><td class="nowrap"><span class="st st-neutral">☑️ nincs új</span></td><td></td><td class="srclinks"><a href="https://recens.tk.elte.hu/rss" target="_blank" rel="noopener" title="https://recens.tk.elte.hu/rss">Forrás</a></td></tr>
+<tr><td>TK ELTE Szociológia</td><td class="nowrap"><span class="st st-neutral">☑️ nincs új</span></td><td></td><td class="srclinks"><a href="https://szociologia.tk.elte.hu/rss" target="_blank" rel="noopener" title="https://szociologia.tk.elte.hu/rss">Forrás</a></td></tr>
+<tr><td>TK Intersections</td><td class="nowrap"><span class="st st-neutral">☑️ nincs új</span></td><td></td><td class="srclinks"><a href="https://intersections.tk.hu/index.php/intersections/gateway/plugin/WebFeedGatewayPlugin/rss2" target="_blank" rel="noopener" title="https://intersections.tk.hu/index.php/intersections/gateway/plugin/WebFeedGatewayPlugin/rss2">Forrás</a></td></tr>
+<tr><td>XXI. Század Intézet</td><td class="nowrap"><span class="st st-neutral">☑️ nincs új</span></td><td></td><td class="srclinks"><a href="https://xxiszazadintezet.hu/feed/" target="_blank" rel="noopener" title="https://xxiszazadintezet.hu/feed/">Forrás</a></td></tr>
+<tr><td>21 Kutatóközpont</td><td class="nowrap"><span class="st st-err">⚠️ jelenleg nem elérhető</span></td><td></td><td class="srclinks"><a href="https://21kutatokozpont.hu/" target="_blank" rel="noopener" title="https://21kutatokozpont.hu/">Forrás</a></td></tr>
+    </table>
+    <h3>🌍 Kutatások és hivatalos adatok – Nemzetközi <span class="count">(8)</span></h3>
+    <table class="checks">
+      <tr><th>Forrás</th><th>Státusz</th><th>Új tétel</th><th>Gyűjtött link</th></tr>
+      <tr><td>EIGE</td><td class="nowrap"><span class="st st-neutral">☑️ nincs új</span></td><td></td><td class="srclinks"><a href="https://eige.europa.eu/rss.xml" target="_blank" rel="noopener" title="https://eige.europa.eu/rss.xml">Forrás</a></td></tr>
+<tr><td>Europe Elects</td><td class="nowrap"><span class="st st-neutral">☑️ nincs új</span></td><td></td><td class="srclinks"><a href="https://storage.googleapis.com/asapop-website-20220812/_widgets/tables/hu.html" target="_blank" rel="noopener" title="https://storage.googleapis.com/asapop-website-20220812/_widgets/tables/hu.html">Forrás</a></td></tr>
+<tr><td>Europion / Opinio</td><td class="nowrap"><span class="st st-neutral">☑️ nincs új</span></td><td></td><td class="srclinks"><a href="https://europion.hu/post-sitemap.xml" target="_blank" rel="noopener" title="https://europion.hu/post-sitemap.xml">Forrás</a></td></tr>
+<tr><td>Eurostat</td><td class="nowrap"><span class="st st-neutral">☑️ nincs új</span></td><td></td><td class="srclinks"><a href="https://ec.europa.eu/eurostat/api/dissemination/catalogue/rss/en/statistics-update.rss" target="_blank" rel="noopener" title="https://ec.europa.eu/eurostat/api/dissemination/catalogue/rss/en/statistics-update.rss">Forrás 1</a><br><a href="https://ec.europa.eu/eurostat/web/main/news/euro-indicators" target="_blank" rel="noopener" title="https://ec.europa.eu/eurostat/web/main/news/euro-indicators">Forrás 2</a></td></tr>
+<tr><td>Ipsos</td><td class="nowrap"><span class="st st-neutral">☑️ nincs új</span></td><td></td><td class="srclinks"><a href="https://www.ipsos.com/hu-hu/rss.xml" target="_blank" rel="noopener" title="https://www.ipsos.com/hu-hu/rss.xml">Forrás</a></td></tr>
+<tr><td>OECD</td><td class="nowrap"><span class="st st-neutral">☑️ nincs új</span></td><td></td><td class="srclinks"><a href="https://api.oecd.org/webcms/search/rss?siteName=oecd&amp;interfaceLanguage=en&amp;hiddenFacets=oecd-content-types%3Apublications%2Freports&amp;hiddenFacets=oecd-content-types%3Apublications%2Fworking-papers&amp;hiddenFacets=oecd-content-types%3Apublications%2Fpolicy-papers&amp;hiddenFacets=oecd-content-types%3Apublications%2Fpolicy-briefs&amp;hiddenFacets=oecd-content-types%3Apublications%2Fcountry-notes&amp;facets=oecd-languages%3Aen" target="_blank" rel="noopener" title="https://api.oecd.org/webcms/search/rss?siteName=oecd&amp;interfaceLanguage=en&amp;hiddenFacets=oecd-content-types%3Apublications%2Freports&amp;hiddenFacets=oecd-content-types%3Apublications%2Fworking-papers&amp;hiddenFacets=oecd-content-types%3Apublications%2Fpolicy-papers&amp;hiddenFacets=oecd-content-types%3Apublications%2Fpolicy-briefs&amp;hiddenFacets=oecd-content-types%3Apublications%2Fcountry-notes&amp;facets=oecd-languages%3Aen">Forrás</a></td></tr>
+<tr><td>Pew Research Center</td><td class="nowrap"><span class="st st-neutral">☑️ nincs új</span></td><td></td><td class="srclinks"><a href="https://www.pewresearch.org/feed/" target="_blank" rel="noopener" title="https://www.pewresearch.org/feed/">Forrás</a></td></tr>
+<tr><td>WHO</td><td class="nowrap"><span class="st st-neutral">☑️ nincs új</span></td><td></td><td class="srclinks"><a href="https://www.who.int/rss-feeds/news-english.xml" target="_blank" rel="noopener" title="https://www.who.int/rss-feeds/news-english.xml">Forrás</a></td></tr>
+    </table>
+    <h3>📰 Sajtószemle <span class="count">(14)</span></h3>
+    <table class="checks">
+      <tr><th>Forrás</th><th>Státusz</th><th>Gyűjtött link</th></tr>
+      <tr><td>24.hu</td><td class="nowrap"><span class="st st-ok">✅ új – releváns</span></td><td class="srclinks"><a href="https://24.hu/feed/" target="_blank" rel="noopener" title="https://24.hu/feed/">Forrás</a></td></tr>
+<tr><td>444</td><td class="nowrap"><span class="st st-ok">✅ új – releváns</span></td><td class="srclinks"><a href="https://444.hu/feed" target="_blank" rel="noopener" title="https://444.hu/feed">Forrás</a></td></tr>
+<tr><td>Agrárszektor</td><td class="nowrap"><span class="st st-ok">✅ új – releváns</span></td><td class="srclinks"><a href="https://www.agrarszektor.hu/rss" target="_blank" rel="noopener" title="https://www.agrarszektor.hu/rss">Forrás</a></td></tr>
+<tr><td>Bankmonitor</td><td class="nowrap"><span class="st st-neutral">☑️ nincs új</span></td><td class="srclinks"><a href="https://bankmonitor.hu/feed/" target="_blank" rel="noopener" title="https://bankmonitor.hu/feed/">Forrás</a></td></tr>
+<tr><td>Economx</td><td class="nowrap"><span class="st st-ok">✅ új – releváns</span></td><td class="srclinks"><a href="https://www.economx.hu/feed" target="_blank" rel="noopener" title="https://www.economx.hu/feed">Forrás</a></td></tr>
+<tr><td>Forbes</td><td class="nowrap"><span class="st st-ok">✅ új – releváns</span></td><td class="srclinks"><a href="https://forbes.hu/feed/" target="_blank" rel="noopener" title="https://forbes.hu/feed/">Forrás</a></td></tr>
+<tr><td>HVG</td><td class="nowrap"><span class="st st-ok">✅ új – releváns</span></td><td class="srclinks"><a href="https://hvg.hu/rss" target="_blank" rel="noopener" title="https://hvg.hu/rss">Forrás</a></td></tr>
+<tr><td>Infostart</td><td class="nowrap"><span class="st st-ok">✅ új – releváns</span></td><td class="srclinks"><a href="https://infostart.hu/24ora/rss/" target="_blank" rel="noopener" title="https://infostart.hu/24ora/rss/">Forrás</a></td></tr>
+<tr><td>Magyar Hang</td><td class="nowrap"><span class="st st-ok">✅ új – releváns</span></td><td class="srclinks"><a href="https://hang.hu/rss" target="_blank" rel="noopener" title="https://hang.hu/rss">Forrás</a></td></tr>
+<tr><td>Népszava</td><td class="nowrap"><span class="st st-neutral">⚪ új – nem releváns</span></td><td class="srclinks"><a href="https://nepszava.hu/rss" target="_blank" rel="noopener" title="https://nepszava.hu/rss">Forrás</a></td></tr>
+<tr><td>Pénzcentrum</td><td class="nowrap"><span class="st st-ok">✅ új – releváns</span></td><td class="srclinks"><a href="https://www.penzcentrum.hu/rss/all.xml" target="_blank" rel="noopener" title="https://www.penzcentrum.hu/rss/all.xml">Forrás</a></td></tr>
+<tr><td>Portfolio</td><td class="nowrap"><span class="st st-ok">✅ új – releváns</span></td><td class="srclinks"><a href="https://www.portfolio.hu/rss/all.xml" target="_blank" rel="noopener" title="https://www.portfolio.hu/rss/all.xml">Forrás</a></td></tr>
+<tr><td>Telex</td><td class="nowrap"><span class="st st-ok">✅ új – releváns</span></td><td class="srclinks"><a href="https://napihir.duckdns.org/cache/telex.xml" target="_blank" rel="noopener" title="https://napihir.duckdns.org/cache/telex.xml">Forrás</a></td></tr>
+<tr><td>Válasz Online</td><td class="nowrap"><span class="st st-neutral">☑️ nincs új</span></td><td class="srclinks"><a href="https://www.valaszonline.hu/feed/" target="_blank" rel="noopener" title="https://www.valaszonline.hu/feed/">Forrás</a></td></tr>
+    </table>
+    <dl class="legend"><dt>Jelmagyarázat</dt>
+    <dd><b>✅ új – releváns</b> – friss tétel érkezett, és közéleti szempontból releváns → bekerült a jelentésbe.</dd>
+    <dd><b>⚪ új – nem releváns</b> – friss tétel érkezett, de közéleti szempontból nem releváns → nem került a jelentésbe.</dd>
+    <dd><b>☑️ nincs új</b> – a forrás elérhető, de nincs új tétel az elmúlt időszakban.</dd>
+    <dd><b>⚠️ részleges</b> – a forrás válaszolt, de üres vagy hiányos tartalmat adott.</dd>
+    <dd><b>🚫 validáció elutasította</b> – az adat megérkezett, de a beépített ellenőrzés gyanúsnak találta, ezért nem került be.</dd>
+    <dd><b>⚠️ jelenleg nem elérhető</b> – a forrás létezik, de a gyűjtő-környezetből most nem érhető el (átmeneti hálózati hiba vagy blokk); magától visszaáll, amint újra elérhető.</dd>
+    <dd><b>Gyűjtött link</b> – a webcím(ek), ahonnan a rendszer az adott forrás adatait figyeli (egy forrásnak több is lehet).</dd></dl>
+  </section>
+
+  <footer>
+    1504 tétel · 55 forrás · futási idő: 917551 ms
+    · LLM: triage: openai/gpt-oss-120b · triage: openai/gpt-oss-120b · triage: openai/gpt-oss-120b · triage: openai/gpt-oss-120b · triage: openai/gpt-oss-120b · triage: openai/gpt-oss-120b · triage: openai/gpt-oss-120b · triage: openai/gpt-oss-120b · triage: openai/gpt-oss-120b · triage: openai/gpt-oss-120b · triage: openai/gpt-oss-120b · triage: openai/gpt-oss-120b · triage: openai/gpt-oss-120b · triage: openai/gpt-oss-120b · triage: openai/gpt-oss-120b · triage: openai/gpt-oss-120b · triage: openai/gpt-oss-120b · synthesis: claude-sonnet-5 | váltás: gemini:ERROR, gemini:ERROR, gemini:HTTP_503, gemini:HTTP_503, gemini:ERROR, gemini:ERROR, gemini:HTTP_503, gemini:ERROR, gemini:ERROR, gemini:HTTP_503, gemini:HTTP_503, gemini:HTTP_503, gemini:ERROR, gemini:ERROR, gemini:ERROR, gemini:HTTP_503, gemini:ERROR | ⚠️ az elsődleges triázs-provider (gemini) a batchek 0%-át vitte (0/17) – a lánc a fallbackre csúszott (néma degradáció: a fallback ingyenes és/vagy a hiba nem 404, ezért a másik két jel nem fogja) · survey-monitor v0.1 (F2)
+  </footer>
+</main>
+</div>
+</div>
+</body>
+</html>
